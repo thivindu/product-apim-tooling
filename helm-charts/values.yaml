@@ -56,3 +56,7 @@ serviceAccount:
   enableClusterRoleCreation: true
   serviceAccountName: wso2agent-platform
   roleName: wso2agent-role
+
+marketplace:
+  serviceName: "wso2-apimanager.endpoints.wso2-marketplace-public.cloud.goog"
+  serviceLevel: "default"

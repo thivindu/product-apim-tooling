@@ -16,6 +16,7 @@
 
 FROM alpine:3.22.1
 LABEL maintainer="WSO2 Docker Maintainers <wso2.com>"
+LABEL com.googleapis.cloudmarketplace.product.service.name="services/wso2-apimanager.endpoints.wso2-marketplace-public.cloud.goog"
 
 RUN apk update && apk upgrade --no-cache \
     && apk add  --no-cache tzdata
@@ -24,13 +25,13 @@ ENV LANG=C.UTF-8
 
 ARG APK_USER=wso2
 ARG APK_USER_ID=10001
-ARG CHECKSUM_AMD64="8302d54fc41d4ffbfea6871b6a04584265d5eabbe738aee2966f9a574b6f17d1"
+ARG CHECKSUM_AMD64="b92eeb7e9ffbc3b156f85f3bb18129bd18a27f739330f6e9d3fcb630898df442"
 ARG CHECKSUM_ARM64="8ebe934e7cf29a65ca31d671a97949467fba6977d656b5e6d6c40902ae7402f6"
 ARG APK_USER_GROUP=wso2
 ARG APK_USER_GROUP_ID=10001
 ARG APK_USER_HOME=/home/${APK_USER}
 ARG GRPC_HEALTH_PROBE_PATH=/bin/grpc_health_probe
-ARG TARGETARCH
+ARG TARGETARCH=amd64
 
 ARG MOTD="\n\
  Welcome to WSO2 Docker Resources \n\

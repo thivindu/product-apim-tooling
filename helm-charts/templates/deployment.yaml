@@ -36,6 +36,9 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/log-conf.yaml") . | sha256sum }}
+        {{- if .Values.marketplace }}
+        cloudmarketplace.googleapis.com/product.metadata: "v1:{\"services\":[{\"service_name\":\"{{ .Values.marketplace.serviceName }}\", \"service_level\":\"{{ .Values.marketplace.serviceLevel }}\"}]}"
+        {{- end }}
     spec:
       serviceAccountName: wso2agent-platform
       containers:
@@ -49,7 +52,7 @@ spec:
               containerPort: 18001
             {{ if and .Values.metrics .Values.metrics.enabled}}
             - containerPort: 18006
-              protocol: "TCP"
+              protocol: "TCP
             {{ end }}
           env:
             - name: APIM_APK_AGENT_PRIVATE_KEY_PATH
